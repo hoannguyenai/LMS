@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Platform - Professional Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #374151;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.3;
+        }
+        
+        .sidebar-transition {
+            transition: transform 0.3s ease;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #0891b2 0%, #06b6d4 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        
+        .card-shadow:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-primary {
+            background-color: #0891b2;
+            color: white;
+            min-height: 44px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0e7490;
+        }
+        
+        .btn-secondary {
+            background-color: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            min-height: 44px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        
+        .nav-item {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        
+        .nav-item.active {
+            background-color: #0891b2;
+            color: white;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        
+        .breadcrumb a {
+            color: #0891b2;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+        
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                z-index: 50;
+                background: white;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                gap: 16px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+    
+    <div class="grid-layout">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar bg-white border-r border-gray-200 sidebar-transition">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-cyan-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">English Pro</h1>
+                        <p class="text-sm text-gray-500">Learning Platform</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="space-y-2">
+                    <a href="#" class="nav-item active" onclick="showView('dashboard')" data-tooltip="View your learning overview">
+                        <i class="fas fa-home w-5 mr-3"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showView('courses')" data-tooltip="Browse and manage your courses">
+                        <i class="fas fa-book-open w-5 mr-3"></i>
+                        <span>My Courses</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showView('practice')" data-tooltip="Practice your English skills">
+                        <i class="fas fa-dumbbell w-5 mr-3"></i>
+                        <span>Practice</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showView('progress')" data-tooltip="Track your learning progress">
+                        <i class="fas fa-chart-line w-5 mr-3"></i>
+                        <span>Progress</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showView('schedule')" data-tooltip="View your learning schedule">
+                        <i class="fas fa-calendar-alt w-5 mr-3"></i>
+                        <span>Schedule</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showView('resources')" data-tooltip="Access learning resources">
+                        <i class="fas fa-folder-open w-5 mr-3"></i>
+                        <span>Resources</span>
+                    </a>
+                </nav>
+                
+                <!-- User Profile -->
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-gray-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Michael Chen</p>
+                            <p class="text-sm text-gray-500">Intermediate Level</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="flex-1">
+            <!-- Top Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 lg:hidden">
+                <div class="flex items-center justify-between">
+                    <button onclick="toggleSidebar()" class="p-2 text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-lg font-semibold text-gray-900">English Pro</h1>
+                    <button class="p-2 text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-content">
+                <!-- Breadcrumb -->
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <!-- Left Column -->
+                    <div class="space-y-6">
+                        <!-- Continue Learning Section -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-xl font-semibold text-gray-900">Continue Where You Left Off</h2>
+                                <button class="btn-secondary text-sm" onclick="showView('courses')">
+                                    View All Courses
+                                </button>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-100">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-book text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-lg font-semibold text-gray-900">Business English Fundamentals</h3>
+                                            <p class="text-gray-600">Unit 4: Professional Communication</p>
+                                            <p class="text-sm text-gray-500 mt-1">Last studied: 2 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary" onclick="continueLearning()">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Course Progress</span>
+                                        <span class="font-medium text-gray-900">68% Complete</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="progress-bar h-2 rounded-full" style="width: 68%"></div>
+                                    </div>
+                                    <p class="text-sm text-gray-500">8 of 12 units completed</p>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <!-- Today's Tasks -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-6">Today's Tasks</h2>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-orange-50 rounded-lg border border-orange-200">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-clipboard-check text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-medium text-gray-900">Unit 4 Assessment</h3>
+                                            <p class="text-sm text-gray-600">Due today at 6:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary text-sm">
+                                        Start Assessment
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg border border-green-200">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-microphone text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-medium text-gray-900">Speaking Practice</h3>
+                                            <p class="text-sm text-gray-600">15 minutes daily goal</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary text-sm">
+                                        Start Practice
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-gray-400 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-check text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-medium text-gray-900">Vocabulary Review</h3>
+                                            <p class="text-sm text-gray-600">Completed ✓</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm text-green-600 font-medium">Completed</span>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <!-- Recent Performance -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-6">Recent Performance</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-blue-600 mb-1">92%</div>
+                                    <div class="text-sm text-gray-600">Last Assessment</div>
+                                    <div class="text-xs text-gray-500 mt-1">Unit 3 Quiz</div>
+                                </div>
+                                
+                                <div class="text-center p-4 bg-green-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-green-600 mb-1">15</div>
+                                    <div class="text-sm text-gray-600">Study Streak</div>
+                                    <div class="text-xs text-gray-500 mt-1">Days in a row</div>
+                                </div>
+                                
+                                <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-purple-600 mb-1">2.5h</div>
+                                    <div class="text-sm text-gray-600">This Week</div>
+                                    <div class="text-xs text-gray-500 mt-1">Study time</div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    
+                    <!-- Right Sidebar -->
+                    <aside class="space-y-6">
+                        <!-- Weekly Progress -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">This Week's Progress</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-2">
+                                        <span class="text-gray-600">Study Goal</span>
+                                        <span class="font-medium">5/7 days</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-cyan-600 h-2 rounded-full" style="width: 71%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between text-sm mb-2">
+                                        <span class="text-gray-600">Time Goal</span>
+                                        <span class="font-medium">2.5/4 hours</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 63%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between text-sm mb-2">
+                                        <span class="text-gray-600">Lessons Goal</span>
+                                        <span class="font-medium">8/10 lessons</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <!-- Upcoming Schedule -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Upcoming Schedule</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-video text-white text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-900 text-sm">Live Session</p>
+                                        <p class="text-xs text-gray-600">Today, 2:00 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-clipboard-check text-white text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-900 text-sm">Unit 5 Quiz</p>
+                                        <p class="text-xs text-gray-600">Tomorrow, 10:00 AM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <!-- Skill Recommendations -->
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Skill Recommendations</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-900">Pronunciation</span>
+                                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Needs Focus</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mb-2">Practice word stress and intonation</p>
+                                    <button class="btn-secondary text-xs w-full">
+                                        Start Practice
+                                    </button>
+                                </div>
+                                
+                                <div class="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-900">Listening</span>
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Good</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mb-2">Try advanced listening exercises</p>
+                                    <button class="btn-secondary text-xs w-full">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+            
+            <!-- Other Views (Courses, Practice, etc.) -->
+            <div id="courses-view" class="view-content hidden">
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span>My Courses</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="col-span-2">
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h1 class="text-2xl font-semibold text-gray-900 mb-6">My Courses</h1>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Course Card 1 -->
+                                <div class="border border-gray-200 rounded-lg p-6 hover:border-cyan-300 transition-colors">
+                                    <div class="flex items-start justify-between mb-4">
+                                        <div class="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-briefcase text-white"></i>
+                                        </div>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Active</span>
+                                    </div>
+                                    
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Business English Fundamentals</h3>
+                                    <p class="text-gray-600 text-sm mb-4">Professional communication skills for the workplace</p>
+                                    
+                                    <div class="space-y-2 mb-4">
+                                        <div class="flex justify-between text-sm">
+                                            <span class="text-gray-600">Progress</span>
+                                            <span class="font-medium">68% Complete</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="progress-bar h-2 rounded-full" style="width: 68%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn-primary w-full" onclick="continueLearning()">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                                
+                                <!-- Course Card 2 -->
+                                <div class="border border-gray-200 rounded-lg p-6 hover:border-cyan-300 transition-colors">
+                                    <div class="flex items-start justify-between mb-4">
+                                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-comments text-white"></i>
+                                        </div>
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Enrolled</span>
+                                    </div>
+                                    
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Advanced Conversation Skills</h3>
+                                    <p class="text-gray-600 text-sm mb-4">Improve fluency and confidence in speaking</p>
+                                    
+                                    <div class="space-y-2 mb-4">
+                                        <div class="flex justify-between text-sm">
+                                            <span class="text-gray-600">Progress</span>
+                                            <span class="font-medium">25% Complete</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-blue-600 h-2 rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn-primary w-full">
+                                        Start Learning
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Practice View -->
+            <div id="practice-view" class="view-content hidden">
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span>Practice</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="col-span-2">
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h1 class="text-2xl font-semibold text-gray-900 mb-6">Practice Skills</h1>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <div class="text-center p-6 border border-gray-200 rounded-lg hover:border-cyan-300 transition-colors cursor-pointer">
+                                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-microphone text-red-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Speaking</h3>
+                                    <p class="text-sm text-gray-600">Practice pronunciation and fluency</p>
+                                </div>
+                                
+                                <div class="text-center p-6 border border-gray-200 rounded-lg hover:border-cyan-300 transition-colors cursor-pointer">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-headphones text-blue-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Listening</h3>
+                                    <p class="text-sm text-gray-600">Improve comprehension skills</p>
+                                </div>
+                                
+                                <div class="text-center p-6 border border-gray-200 rounded-lg hover:border-cyan-300 transition-colors cursor-pointer">
+                                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-book-open text-green-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Reading</h3>
+                                    <p class="text-sm text-gray-600">Enhance reading comprehension</p>
+                                </div>
+                                
+                                <div class="text-center p-6 border border-gray-200 rounded-lg hover:border-cyan-300 transition-colors cursor-pointer">
+                                    <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-pen text-purple-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Writing</h3>
+                                    <p class="text-sm text-gray-600">Develop writing skills</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress View -->
+            <div id="progress-view" class="view-content hidden">
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span>Progress</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="col-span-2">
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h1 class="text-2xl font-semibold text-gray-900 mb-6">Learning Progress</h1>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                <div class="text-center p-6 bg-cyan-50 rounded-lg">
+                                    <div class="text-3xl font-bold text-cyan-600 mb-2">68%</div>
+                                    <div class="text-gray-600">Overall Progress</div>
+                                </div>
+                                
+                                <div class="text-center p-6 bg-green-50 rounded-lg">
+                                    <div class="text-3xl font-bold text-green-600 mb-2">15</div>
+                                    <div class="text-gray-600">Study Streak</div>
+                                </div>
+                                
+                                <div class="text-center p-6 bg-blue-50 rounded-lg">
+                                    <div class="text-3xl font-bold text-blue-600 mb-2">24h</div>
+                                    <div class="text-gray-600">Total Study Time</div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Skill Breakdown</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-gray-700">Speaking</span>
+                                                <span class="font-medium">75%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-red-500 h-2 rounded-full" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-gray-700">Listening</span>
+                                                <span class="font-medium">82%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-500 h-2 rounded-full" style="width: 82%"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-gray-700">Reading</span>
+                                                <span class="font-medium">90%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-gray-700">Writing</span>
+                                                <span class="font-medium">65%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-purple-500 h-2 rounded-full" style="width: 65%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule View -->
+            <div id="schedule-view" class="view-content hidden">
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span>Schedule</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="col-span-2">
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h1 class="text-2xl font-semibold text-gray-900 mb-6">Learning Schedule</h1>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-video text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900">Live Speaking Session</h3>
+                                            <p class="text-gray-600">Today, 2:00 PM - 3:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary">
+                                        Join Session
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-clipboard-check text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900">Unit 5 Assessment</h3>
+                                            <p class="text-gray-600">Tomorrow, 10:00 AM</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources View -->
+            <div id="resources-view" class="view-content hidden">
+                <div class="px-6 pt-6 lg:px-0 lg:pt-0">
+                    <div class="breadcrumb">
+                        <a href="#" onclick="showView('dashboard')">Dashboard</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span>Resources</span>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="col-span-2">
+                        <section class="bg-white rounded-lg card-shadow p-6">
+                            <h1 class="text-2xl font-semibold text-gray-900 mb-6">Learning Resources</h1>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div class="border border-gray-200 rounded-lg p-6 hover:border-cyan-300 transition-colors">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                        <i class="fas fa-file-pdf text-blue-600 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Grammar Guide</h3>
+                                    <p class="text-gray-600 text-sm mb-4">Comprehensive grammar reference</p>
+                                    <button class="btn-secondary w-full text-sm">
+                                        Download PDF
+                                    </button>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-6 hover:border-cyan-300 transition-colors">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                        <i class="fas fa-headphones text-green-600 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Audio Library</h3>
+                                    <p class="text-gray-600 text-sm mb-4">Practice listening with native speakers</p>
+                                    <button class="btn-secondary w-full text-sm">
+                                        Browse Audio
+                                    </button>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-6 hover:border-cyan-300 transition-colors">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                                        <i class="fas fa-book text-purple-600 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Vocabulary Lists</h3>
+                                    <p class="text-gray-600 text-sm mb-4">Essential words by topic and level</p>
+                                    <button class="btn-secondary w-full text-sm">
+                                        View Lists
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        let currentView = 'dashboard';
+        
+        function showView(viewName) {
+            // Hide all views
+            document.querySelectorAll('.view-content').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            // Show selected view
+            document.getElementById(viewName + '-view').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Set active navigation item
+            const activeItem = document.querySelector(`[onclick="showView('${viewName}')"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+            }
+            
+            currentView = viewName;
+            
+            // Close mobile sidebar
+            if (window.innerWidth < 1024) {
+                closeSidebar();
+            }
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+        
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            sidebar.classList.remove('open');
+            overlay.classList.add('hidden');
+        }
+        
+        function continueLearning() {
+            alert('Continuing with Business English Fundamentals - Unit 4: Professional Communication');
+        }
+        
+        // Close sidebar when clicking overlay
+        document.getElementById('mobileOverlay').addEventListener('click', closeSidebar);
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024) {
+                closeSidebar();
+            }
+        });
+        
+        // Initialize tooltips and accessibility
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeSidebar();
+                }
+            });
+            
+            // Focus management for accessibility
+            const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+            
+            document.querySelectorAll('button, a').forEach(element => {
+                element.addEventListener('focus', function() {
+                    this.style.outline = '2px solid #0891b2';
+                    this.style.outlineOffset = '2px';
+                });
+                
+                element.addEventListener('blur', function() {
+                    this.style.outline = '';
+                    this.style.outlineOffset = '';
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982e828616ca851e',t:'MTc1ODUwOTU4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
